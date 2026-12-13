@@ -50,6 +50,16 @@ typedef uint64_t uint_least64_t;
 #define UINT32_MAX (0xffffffffu)
 #define UINT64_MAX (0xffffffffffffffffu)
 
+/* wasm's int64_t is long long at both widths (arch/wasm _Int64). */
+#ifdef __wasm__
+#undef INT64_MIN
+#undef INT64_MAX
+#undef UINT64_MAX
+#define INT64_MIN  (-1-0x7fffffffffffffffLL)
+#define INT64_MAX  (0x7fffffffffffffffLL)
+#define UINT64_MAX (0xffffffffffffffffULL)
+#endif
+
 #define INT_FAST8_MIN   INT8_MIN
 #define INT_FAST64_MIN  INT64_MIN
 
@@ -102,7 +112,8 @@ typedef uint64_t uint_least64_t;
 #define UINT16_C(c) c
 #define UINT32_C(c) c ## U
 
-#if UINTPTR_MAX == UINT64_MAX
+/* wasm's int64_t is long long at both widths (arch/wasm _Int64). */
+#if UINTPTR_MAX == UINT64_MAX && !defined(__wasm__)
 #define INT64_C(c) c ## L
 #define UINT64_C(c) c ## UL
 #define INTMAX_C(c)  c ## L
