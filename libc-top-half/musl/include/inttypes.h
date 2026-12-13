@@ -24,7 +24,12 @@ intmax_t wcstoimax(const wchar_t *__restrict, wchar_t **__restrict, int);
 uintmax_t wcstoumax(const wchar_t *__restrict, wchar_t **__restrict, int);
 
 #if UINTPTR_MAX == UINT64_MAX
+/* wasm's int64_t is long long at both widths (arch/wasm _Int64). */
+#ifdef __wasm__
+#define __PRI64  "ll"
+#else
 #define __PRI64  "l"
+#endif
 #define __PRIPTR "l"
 #else
 #define __PRI64  "ll"

@@ -13,12 +13,13 @@ typedef uint32_t uint_fast32_t;
 #define UINT_FAST32_MAX UINT32_MAX
 
 #ifdef __wasm64__
-#define INTPTR_MIN      INT64_MIN
-#define INTPTR_MAX      INT64_MAX
-#define UINTPTR_MAX     UINT64_MAX
-#define PTRDIFF_MIN     INT64_MIN
-#define PTRDIFF_MAX     INT64_MAX
-#define SIZE_MAX        UINT64_MAX
+/* intptr_t, ptrdiff_t and size_t are long; int64_t is long long. */
+#define INTPTR_MIN      (-1-0x7fffffffffffffffL)
+#define INTPTR_MAX      (0x7fffffffffffffffL)
+#define UINTPTR_MAX     (0xffffffffffffffffUL)
+#define PTRDIFF_MIN     (-1-0x7fffffffffffffffL)
+#define PTRDIFF_MAX     (0x7fffffffffffffffL)
+#define SIZE_MAX        (0xffffffffffffffffUL)
 #else
 #define INTPTR_MIN      INT32_MIN
 #define INTPTR_MAX      INT32_MAX
